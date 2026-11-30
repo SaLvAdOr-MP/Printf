@@ -15,15 +15,15 @@ char	*ft_itoa_base(int n, int ul)
 	return NULL;
 }
 
- int	ft_putnbr(int n, int base, int uppercase)
+ int	ft_putnbr(long n, int base, int type)
 {
 	char	*str;
 	int		s;
 
 	if (base == 10)
 		str = ft_itoa(n);
-	else
-		str = ft_itoa_base(n, uppercase);
+	if (base == 16)
+		str = ft_itoa_base(n, type);
 	ft_putstr(str);
 	s = ft_strlen(str);
 	free(str);
