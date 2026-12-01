@@ -1,51 +1,64 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_print_util.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: smaria-r <smaria-r@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/01 12:53:52 by smaria-r          #+#    #+#             */
+/*   Updated: 2026/12/01 12:53:56 by smaria-r         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
 
-int	ft_putchar(int c)
+int	ft_putchar(char c)
 {
 	return (write(1, &c, 1));
 }
+
 int	ft_putstr(char *s)
 {
+	if (s == NULL)
+		return (write(1, "(null)", 6));
 	return (write(1, s, ft_strlen(s)));
 }
-char	*ft_itoa_base(int n, int ul)
+
+int	ft_sign_check(int n)
 {
-	n *= 1;
-	ul *= 1;
-	return NULL;
+	int	count;
+
+	count = 0;
+	if (n < 0)
+		count += write (1, "-", 1);
+	return (count);
 }
 
- int	ft_putnbr(long n, int base, int type)
+int	ft_putnbr_base(unsigned long n, int base, char type)
 {
+	char	nb;
 	char	*str;
-	int		s;
+	int		count;
 
-	if (base == 10)
-		str = ft_itoa(n);
-	if (base == 16)
-		str = ft_itoa_base(n, type);
-	ft_putstr(str);
-	s = ft_strlen(str);
-	free(str);
-	return (s);
-}/*
-int	ft_puthex(unsigned int n, char format)
-{
-	char	*str;
-
-	if (format == 'x')
-		str = ft_itoa_base(n, 'x');
-	else
-		str = ft_itoa_base(n, 'X');
-	ft_putstr(str);
-	free(str);
-	return (ft_strlen(str));
+	str = "0123456789abcdef";
+	count = 0;
+	if ((n / base) != 0)
+		count += ft_putnbr_base((n / base), base, type);
+	if (type == 'X')
+		str = "0123456789ABCDEF";
+	nb = ((str[n % base]));
+	count += write (1, &nb, 1);
+	return (count);
 }
+
 int	ft_putptr(void *ptr)
 {
-	char	*str;
-	str = ft_itoa_base((unsigned long)ptr, 'p');
-	ft_putstr(str);
-	free(str);
-	return (ft_strlen(str));
-} */
+	int	count;
+
+	count = 0;
+	if (ptr == NULL)
+		return (write(1, "(nil)", 5));
+	count += ft_putstr("0x");
+	count += ft_putnbr_base((long)ptr, 16, 0);
+	return (count);
+}
