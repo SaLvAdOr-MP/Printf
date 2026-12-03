@@ -6,7 +6,7 @@
 #    By: smaria-r <smaria-r@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/01 10:35:51 by smaria-r          #+#    #+#              #
-#    Updated: 2026/12/02 19:51:33 by smaria-r         ###   ########.fr        #
+#    Updated: 2026/12/03 13:21:53 by smaria-r         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -45,5 +45,5 @@ fclean:
 
 re: fclean all
 
-.PHONY: all clean fclean re $(LIBFT)
+.PHONY: all clean fclean re 
 	

@@ -6,7 +6,7 @@
 /*   By: smaria-r <smaria-r@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 12:52:24 by smaria-r          #+#    #+#             */
-/*   Updated: 2026/12/02 19:14:29 by smaria-r         ###   ########.fr       */
+/*   Updated: 2026/12/03 12:57:08 by smaria-r         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,31 +14,21 @@
 
 int	print_format(char format, va_list args)
 {
-	int	count;
-	int	valdi;
-
-	count = 0;
 	if (format == 'c')
-		count += ft_putchar(va_arg(args, int));
-	else if (format == 's')
-		count += ft_putstr(va_arg(args, char *));
-	else if (format == 'd' || format == 'i')
-	{
-		valdi = va_arg(args, int);
-		if (ft_sign_check(valdi) > 0)
-			count += ft_putnbr_base((long)valdi * -1, 10, format) + 1;
-		else
-			count += ft_putnbr_base(valdi, 10, format);
-	}
-	else if (format == 'u')
-		count += ft_putnbr_base(va_arg(args, unsigned int), 10, format);
-	else if (format == 'x' || format == 'X')
-		count += ft_putnbr_base(va_arg(args, unsigned int), 16, format);
-	else if (format == 'p')
-		count += ft_putptr(va_arg(args, void *));
-	else if (format == '%')
-		count += write(1, "%", 1);
-	return (count);
+		return (ft_putchar(va_arg(args, int)));
+	if (format == 's')
+		return (ft_putstr(va_arg(args, char *)));
+	if (format == 'd' || format == 'i')
+		return (ft_sign_check(va_arg(args, int)));
+	if (format == 'u')
+		return (ft_putnbr_base(va_arg(args, unsigned int), 10, format));
+	if (format == 'x' || format == 'X')
+		return (ft_putnbr_base(va_arg(args, unsigned int), 16, format));
+	if (format == 'p')
+		return (ft_putptr(va_arg(args, void *)));
+	if (format == '%')
+		return (write(1, "%", 1));
+	return (0);
 }
 
 int	ft_printf(const char *format, ...)
@@ -56,6 +46,11 @@ int	ft_printf(const char *format, ...)
 			count += print_format(*(++format), args);
 		else
 			count += write(1, format, 1);
+		if (count == -1)
+		{
+			va_end(args);
+			return (-1);
+		}
 		format++;
 	}
 	va_end(args);

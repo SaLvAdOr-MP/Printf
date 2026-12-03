@@ -6,7 +6,7 @@
 /*   By: smaria-r <smaria-r@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 12:53:52 by smaria-r          #+#    #+#             */
-/*   Updated: 2026/12/02 19:53:40 by smaria-r         ###   ########.fr       */
+/*   Updated: 2026/12/03 13:13:18 by smaria-r         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,15 @@ int	ft_sign_check(int n)
 
 	count = 0;
 	if (n < 0)
-		count += write (1, "-", 1);
-	return (count);
+	{
+		if (write (1, "-", 1) == -1)
+			return (-1);
+		count += ft_putnbr_base((long)n * -1, 10, 0);
+		if (count == -1)
+			return (-1);
+		return (count + 1);
+	}
+	return (ft_putnbr_base(n, 10, 0));
 }
 
 int	ft_putnbr_base(unsigned long n, int base, char type)
@@ -47,8 +54,9 @@ int	ft_putnbr_base(unsigned long n, int base, char type)
 	if (type == 'X')
 		str = "0123456789ABCDEF";
 	nb = ((str[n % base]));
-	count += write (1, &nb, 1);
-	return (count);
+	if (write (1, &nb, 1) == -1)
+		return (-1);
+	return (count + 1);
 }
 
 int	ft_putptr(void *ptr)
@@ -58,7 +66,8 @@ int	ft_putptr(void *ptr)
 	count = 0;
 	if (ptr == NULL)
 		return (write(1, "(nil)", 5));
-	count += ft_putstr("0x");
+	if (ft_putstr("0x") == -1)
+		return (-1);
 	count += ft_putnbr_base((long)ptr, 16, 0);
-	return (count);
+	return (count + 2);
 }
