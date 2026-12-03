@@ -147,7 +147,7 @@ to an unsigned number and printed in lowercase hexadecimal with the same
   program never crashes or reads past the end of the string.
 - A `%` at the very end of the format is printed as a normal character.
 - `ft_printf(NULL)` returns `-1`.
-- The return values of `write()` are added to the total without special error
+- The return values of `write()` are added to the total with special error
   handling.
 
 ## Resources
